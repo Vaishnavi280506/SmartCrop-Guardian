@@ -241,21 +241,18 @@ async function uploadImage() {
 
     console.log("Data:", data);
 
-    alert(JSON.stringify(data));
-
     if (response.ok) {
-      localStorage.setItem(
-        "prediction",
-        JSON.stringify(data)
-      );
 
-      setTimeout(() => {
-        window.location.href = "pest detection.html";
-      }, 2000);
-    } else {
-      document.getElementById("loader").style.display = "none";
-    }
+  localStorage.setItem(
+    "prediction",
+    JSON.stringify(data)
+  );
 
+  window.location.href = "pest-detection.html";
+
+} else {
+  document.getElementById("loader").style.display = "none";
+}
   } catch (error) {
     console.log(error);
 
