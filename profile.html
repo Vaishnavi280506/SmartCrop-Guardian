@@ -1,0 +1,137 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Farmer Profile</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">🌱 SmartCrop Guardian</div>
+
+      <a href="dashboard.html">📊 Dashboard</a>
+
+      <a href="upload.html">📤 Image Upload</a>
+
+      <a href="detection.html">🦠 Pest Detection</a>
+
+      <a href="riskmap.html">🗺 Risk Map</a>
+
+      <a href="profile.html">👤 Profile</a>
+
+      <a href="#" onclick="logout()"> 🚪 Logout </a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="dashboard-main">
+      <!-- TOP NAVBAR -->
+
+      <div class="top-navbar">
+        <div>
+          <i class="fa-solid fa-circle-user"></i>
+
+          Profile
+        </div>
+
+        <div>
+          <i class="fa-solid fa-bell"
+            onclick="window.location.href='notification.html'">
+          </i>
+
+          <span id="farmerName"> Farmer </span>
+        </div>
+      </div>
+
+      <!-- PROFILE HEADER -->
+
+      <div class="profile-header-card">
+        <img src="https://i.pravatar.cc/300" class="profile-img" />
+
+        <h1 id="profileName">Farmer Name</h1>
+
+        <p id="farmerEmail">farmer@gmail.com</p>
+
+        <button class="edit-btn" onclick="openSettings()">Edit Profile</button>
+      </div>
+
+      <!-- INFO + STATS -->
+
+      <div class="profile-grid">
+        <div class="info-card">
+          <h2>Farmer Information</h2>
+
+          <p>
+            <b>Village:</b>
+            <span id="farmerVillage"></span>
+          </p>
+
+          <p>
+            <b>District:</b>
+            <span id="farmerDistrict"></span>
+          </p>
+
+          <p>
+            <b>State:</b>
+            <span id="farmerState"></span>
+          </p>
+
+          <p>
+            <b>Crop Type:</b>
+            Tomato
+          </p>
+        </div>
+
+        <div class="stats-card">
+          <h2>Farm Statistics</h2>
+
+          <p>🌿 Crop Health : 89%</p>
+
+          <p>🚨 Active Alerts : 3</p>
+
+          <p>📈 Risk Index : 67%</p>
+
+          <p>🦠 Disease Status : Healthy</p>
+        </div>
+      </div>
+
+      <!-- SETTINGS MODAL -->
+
+      <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+          <span class="close-btn" onclick="closeSettings()"> × </span>
+
+          <h2>Edit Profile</h2>
+
+          <input type="text" id="editName" placeholder="Farmer Name" />
+
+          <input type="email" id="editEmail" placeholder="Email" />
+
+          <input type="text" id="editVillage" placeholder="Village" />
+
+          <input type="text" id="editDistrict" placeholder="District" />
+
+          <input type="text" id="editState" placeholder="State" />
+
+          <button class="save-btn" onclick="updateProfile()">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="crop.js"></script>
+  </body>
+</html>

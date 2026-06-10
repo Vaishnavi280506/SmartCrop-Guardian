@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Image Upload</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body class="upload-page">
+    <!-- TOP NAVBAR -->
+
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">🌱 SmartCrop Guardian</div>
+
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="image upload.html">📤 Image Upload</a>
+      <a href="pest detection.html">🦠 Pest Detection</a>
+      <a href="riskmap.html">🗺 Risk Map</a>
+      <a href="profile.html">👤 Profile</a>
+
+      <a href="#" onclick="logout()"> 🚪 Logout </a>
+    </div>
+
+     <div class="dashboard-main">
+      <div class="top-navbar">
+        <div>
+         <i class="fa-solid fa-images"></i>
+          Image Upload
+        </div>
+
+        <div>
+          <i class="fa-solid fa-bell"
+            onclick="window.location.href='notification.html'">
+          </i>
+
+          <span id="farmerName"> Farmer </span>
+        </div>
+      </div>
+
+    <div class="dashboard-main">
+      <div class="upload-card">
+        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+        <h2>Upload Crop Image</h2>
+
+        <p>Drag & Drop or Select Image from Gallery</p>
+
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/*"
+          onchange="previewImage(event)"
+        />
+
+        <img id="preview" class="preview-image" />
+
+        <button class="upload-btn" onclick="uploadImage()">Upload Image</button>
+      </div>
+    </div>
+    <div id="loader" class="loader-container">
+  <div class="loader"></div>
+  <p>Analyzing Crop Image...</p>
+</div>
+
+    <script src="crop.js"></script>
+  </body>
+</html>

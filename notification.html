@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Notifications</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <div class="sidebar-logo">🌱 SmartCrop Guardian</div>
+
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="image upload.html">📤 Image Upload</a>
+      <a href="pest detection.html">🦠 Pest Detection</a>
+      <a href="riskmap.html">🗺 Risk Map</a>
+      <a href="profile.html">👤 Profile</a>
+
+      <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+
+    <div class="dashboard-main">
+      <div class="top-navbar">
+        <h2>🔔 Notifications</h2>
+
+        <span id="farmerName"> Farmer </span>
+      </div>
+
+      <div class="notification-grid">
+        <div class="notification-card high">
+          <div class="notification-icon">🚨</div>
+
+          <div>
+            <h3>High Disease Risk</h3>
+
+            <p>Tomato Early Blight detected in nearby region.</p>
+
+            <span>2 mins ago</span>
+          </div>
+        </div>
+
+        <div class="notification-card medium">
+          <div class="notification-icon">🌦️</div>
+
+          <div>
+            <h3>Weather Alert</h3>
+
+            <p>Heavy humidity expected in next 24 hours.</p>
+
+            <span>10 mins ago</span>
+          </div>
+        </div>
+
+        <div class="notification-card low">
+          <div class="notification-icon">🌱</div>
+
+          <div>
+            <h3>Crop Health Update</h3>
+
+            <p>Your crop health score increased to 89%.</p>
+
+            <span>1 hour ago</span>
+          </div>
+        </div>
+
+        <div class="notification-card">
+          <div class="notification-icon">🦠</div>
+
+          <div>
+            <h3>Pest Forecast</h3>
+
+            <p>Medium pest outbreak probability this week.</p>
+
+            <span>Today</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="crop.js"></script>
+  </body>
+</html>

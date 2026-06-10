@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Risk Map</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- TOP NAVBAR -->
+
+      <div>
+        <i class="fa-solid fa-bars menu-btn" onclick="openSidebar()"></i>
+
+        <span class="brand"> 🔍 Risk Map </span>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">🌱 SmartCrop Guardian</div>
+
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="image upload.html">📤 Image Upload</a>
+      <a href="pest detection.html">🦠 Pest Detection</a>
+      <a href="riskmap.html">🗺 Risk Map</a>
+      <a href="profile.html">👤 Profile</a>
+
+      <a href="#" onclick="logout()"> 🚪 Logout </a>
+    </div>
+
+    <!-- MAIN --> 
+      <div class="dashboard-main">
+      <div class="top-navbar">
+        <div>
+          <i class="fa-solid fa-map-location-dot"></i>
+          India's Risk Map
+        </div>
+        <div>
+          <i class="fa-solid fa-bell"
+            onclick="window.location.href='notification.html'">
+          </i>
+          <span id="farmerName"> Farmer </span>
+        </div>
+      </div>
+      <h1 class="page-title">
+  🌍 Global Crop Risk Map
+  </h1>
+  <div class="weather-box">
+  <h2>🌦 Live Weather</h2>
+
+  <p>🌡 Temperature: <span id="temp">Loading...</span></p>
+
+  <p>💨 Wind Speed: <span id="wind">Loading...</span></p>
+
+  <p>☁ Weather Code: <span id="weatherCode">Loading...</span></p>
+</div>
+      <div id="map"></div>
+      </div>
+        <div class="risk-info-card">
+
+  <h2>Current Risk Analysis</h2>
+
+  <div class="risk-item high">
+  🔴 High Risk - Maharashtra, Karnataka
+  </div>
+
+  <div class="risk-item medium">
+  🟡 Medium Risk - Gujarat, Rajasthan
+  </div>
+
+  <div class="risk-item low">
+  🟢 Low Risk - Punjab, Haryana, Himachal Pradesh
+  </div>
+
+  <p>
+  Current weather conditions indicate a higher probability of fungal disease spread in humid regions.
+  Farmers are advised to monitor crops regularly and follow preventive treatments.
+  </p>
+
+  </div>
+
+  </div>
+
+  <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+      <div class="risk-legend-container">
+          <div class="risk-card high-risk">
+            🔴 High Risk
+
+            <p>Disease spread highly likely</p>
+          </div>
+
+          <div class="risk-card medium-risk">
+            🟠 Medium Risk
+
+            <p>Monitor crop conditions</p>
+          </div>
+
+          <div class="risk-card low-risk">
+            🟢 Low Risk
+
+            <p>Healthy growing region</p>
+          </div>
+        </div>
+    </div>
+   <script src="crop.js"></script>
+</body>
+  </html>

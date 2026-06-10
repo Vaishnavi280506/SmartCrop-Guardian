@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pest Detection</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- TOP NAVBAR --> 
+      <div>
+        <i class="fa-solid fa-bars menu-btn" onclick="openSidebar()"></i>
+        <span class="brand"> 🔍 Pest Detection </span>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+
+     <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">🌱 SmartCrop Guardian</div>
+
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="image upload.html">📤 Image Upload</a>
+      <a href="pest detection.html">🦠 Pest Detection</a>
+      <a href="riskmap.html">🗺 Risk Map</a>
+      <a href="profile.html">👤 Profile</a>
+
+      <a href="#" onclick="logout()"> 🚪 Logout </a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="dashboard-main">
+      <div class="top-navbar">
+        <div>
+          <i class="fa-solid fa-bugs"></i>
+          Pest Detection
+        </div>
+
+        <div>
+          <i class="fa-solid fa-bell"
+            onclick="window.location.href='notification.html'">
+          </i>
+
+          <span id="farmerName"> Farmer </span>
+        </div>
+      </div>
+      
+      <!-- CROP INFO -->
+
+      <div class="crop-info-container">
+
+<div class="crop-image-card">
+
+<img
+id="cropImage"
+src=""
+alt="Crop Image">
+
+</div>
+
+<div class="crop-details">
+
+<h2>Tomato Crop</h2>
+
+<p>
+Tomato is one of the most widely cultivated crops and is vulnerable to fungal diseases under humid conditions.
+</p>
+
+<ul>
+
+<li>🌱 Crop Type : Vegetable</li>
+
+<li>🌍 Region : Gujarat</li>
+
+<li>💧 Humidity : 72%</li>
+
+<li>🌡 Temperature : 28°C</li>
+
+</ul>
+
+</div>
+
+</div>
+      <br />
+
+      <!-- DETECTION RESULT -->
+
+      <div class="result-card">
+
+<h2>Disease Detection Result</h2>
+
+<h3 class="disease-name" id="diseaseName">
+Loading...
+</h3>
+
+<p>
+<b>Confidence Score:</b>
+<span id="confidence">0%</span>
+</p>
+
+<p>
+<b>Severity:</b> Medium
+</p>
+
+<p id="diseaseDescription">
+Waiting for prediction result...
+</p>
+
+<h3>
+🌱 Recommended Treatment
+</h3>
+
+<ul id="recommendations"></ul>
+
+</div>
+
+    <script src="crop.js"></script>
+  </body>
+</html>

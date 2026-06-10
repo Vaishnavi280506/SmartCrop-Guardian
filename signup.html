@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farmer Registration</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <div id="toast" class="toast"></div>
+  <body class="auth-page">
+    <div class="auth-container signup-container">
+      <div class="auth-logo">
+        <i class="fa-solid fa-seedling"></i>
+        <h1>SmartCrop Guardian</h1>
+        <p>Create Farmer Account</p>
+      </div>
+
+      <input type="text" id="name" placeholder="Farmer Name" />
+
+      <input type="email" id="email" placeholder="Email" />
+
+      <input type="password" id="password" placeholder="Password" />
+
+      <input type="text" id="village" placeholder="Village" />
+
+      <input type="text" id="district" placeholder="District" />
+
+      <input type="text" id="state" placeholder="State" />
+
+      <button class="auth-btn" onclick="registerUser()">Register</button>
+
+      <p class="auth-link">
+        Already Registered?
+        <a href="login.html">Login</a>
+      </p>
+    </div>
+    <script src="crop.js"></script>
+  </body>
+</html>

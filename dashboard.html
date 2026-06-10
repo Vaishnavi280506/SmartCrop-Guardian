@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SmartCrop Guardian Dashboard</title>
+
+    <link rel="stylesheet" href="crop.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-logo">🌱 SmartCrop Guardian</div>
+
+      <a href="#">📊 Dashboard</a>
+      <a href="image upload.html">📤 Image Upload</a>
+      <a href="pest detection.html">🦠 Pest Detection</a>
+      <a href="riskmap.html">🗺 Risk Map</a>
+      <a href="profile.html">👤 Profile</a>
+
+      <a href="#" onclick="logout()"> 🚪 Logout </a>
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="dashboard-main">
+      <div class="top-navbar">
+        <div>
+          <i class="fa-solid fa-chart-bar"></i>
+          Dashboard Overview
+        </div>
+
+        <div>
+          <i class="fa-solid fa-bell"
+            onclick="window.location.href='notification.html'">
+          </i>
+
+          <span id="farmerName"> Farmer </span>
+        </div>
+      </div>
+
+      <!-- WELCOME -->
+
+      <div class="welcome-card">
+        <h1>
+          Welcome Back,
+          <span id="welcomeName"> Farmer </span>
+          🌱
+        </h1>
+
+        <p>
+          Monitor crop health, detect diseases, forecast outbreaks and manage
+          risks.
+        </p>
+      </div>
+
+      <!-- STATS -->
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>🌿 Crop Health</h3>
+          <h1>89%</h1>
+        </div>
+
+        <div class="stat-card">
+          <h3>🚨 Active Alerts</h3>
+          <h1>3</h1>
+        </div>
+
+        <div class="stat-card">
+          <h3>📈 Risk Index</h3>
+          <h1>67%</h1>
+        </div>
+
+        <div class="stat-card">
+          <h3>🦠 Disease Status</h3>
+          <h1>Healthy</h1>
+        </div>
+      </div>
+
+      <!-- FORECAST -->
+
+      <div class="forecast-card">
+        <h2>Pest Forecast</h2>
+
+        <canvas id="forecastChart"></canvas>
+
+        <h3>Treatment Advice</h3>
+
+        <ul>
+          <li>Neem Oil Spray</li>
+          <li>Maintain Soil Moisture</li>
+          <li>Remove Infected Leaves</li>
+          <li>Monitor Humidity</li>
+        </ul>
+      </div>
+
+      <!-- ALERTS -->
+
+      <div class="alert-card">
+        <h2>Recent Alerts</h2>
+
+        <ul>
+          <li>⚠ High Humidity Detected</li>
+          <li>⚠ Pest Outbreak Risk Increased</li>
+          <li>⚠ Disease Spread Warning</li>
+        </ul>
+      </div>
+    </div>
+
+    <script src="crop.js"></script>
+  </body>
+</html>
