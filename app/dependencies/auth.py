@@ -15,32 +15,41 @@ http_bearer = HTTPBearer(
     ),
 )
 
-
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(http_bearer),
     db: AsyncIOMotorDatabase = Depends(get_database),
 ) -> dict:
+
     token = credentials.credentials
+
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
         headers={"WWW-Authenticate": "Bearer"},
     )
-  try:
-    payload = jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
-    user_id: str | None = payload.get("sub")
-    if user_id is None:
+
+    try:
+        payload = jwt.decode(
+            token,
+            settings.jwt_secret_key,
+            algorithms=[settings.jwt_algorithm]
+        )
+
+        user_id = payload.get("sub")
+
+        if user_id is None:
+            raise credentials_exception
+
+    except JWTError as exc:
+        raise credentials_exception from exc
+
+    print("TOKEN USER ID:", user_id)
+
+    user = await db.users.find_one({"_id": user_id})
+
+    print("USER FOUND:", user)
+
+    if user is None:
         raise credentials_exception
-except JWTError as exc:
-    raise credentials_exception from exc
 
-print("TOKEN USER ID:", user_id)
-
-user = await db.users.find_one({"_id": user_id})
-
-print("USER FOUND:", user)
-
-if user is None:
-    raise credentials_exception
-
-return user
+    return user
