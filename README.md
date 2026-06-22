@@ -59,7 +59,7 @@ backend/
 1. Navigate to backend folder
 
 ```bash
-cd backend
+cd SmartCrop-Guardian
 ```
 
 2. Install dependencies
